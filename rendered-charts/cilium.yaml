@@ -29,33 +29,12 @@ metadata:
   name: "cilium-operator"
   namespace: kube-system
 ---
-# Source: cilium/templates/cilium-ca-secret.yaml
+# Source: cilium/templates/hubble/tls-cronjob/serviceaccount.yaml
 apiVersion: v1
-kind: Secret
+kind: ServiceAccount
 metadata:
-  name: cilium-ca
+  name: "hubble-generate-certs"
   namespace: kube-system
-  labels:
-    cilium.io/helm-template-non-idempotent: "true"
-data:
-  ca.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRQ1QwT2NpeWFFdGxBYWFrQW8vdVNVVEFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall3TlRJME1EYzFPVEF4V2hjTk1qa3dOVEl6TURjMQpPVEF4V2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRRFNzU1lMVHhqRDUwU000OEdlZExHU3NRRVVhbWJDMmNhRmRuRG5tV2dTQ2dnRXRPWmoKeCtDV0RnTDRVWGl6NEFXdm1VbENteFc3b3N5blFaWlB1TUZHaXlGcTNtSFlOUHRORmw4a2ROUy9iU280NW15aAowZVltVmh2WERQR2h2SGU2K1BRZm5rejZNRlJOZmxGeDZtZmY0cWVuVXZoUkNaeXl2dndKYmhBdWlaWThaSjYxCm9MaFVTRkpJNlVQdERXZllkVm91UC9WcFZyTE1sVjhJVkViSzUxNGVYUWFOcXJCRndyRkZpamtlNzVUTXg0b00KWHF5QXJwV3RYWlphZXh3dFl4U2R3NDNKMkRmck95TUwwNlVFSXdKSXpHeG52Rk0yL2txdHFUeEwwdHBEZmt0ego2ZjJzYzBIdXg3MGRZL2oreDVRbmRwdk5VSk1Na0ZzS2Q2c3RBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVVrNlp0WG03OUhVSkl5RDN4YmQ1RGZDM09TblF3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFCRUVOcFJIRjl0WU5mZHgrL0psM0pCS2lKbFNCN1ZPWVo1Ky95N2Zrb3pYZTNyYUhabkE3VncwCkNFMkRFOXhUcGZwSGQrUUM1SXYrMURYNXV2eU5GSDM2UzdvWDFMYkgvc0V1TjFyQW81bklHK0pYSkxTNDFjZHMKN0xEUGk0YVFGTGtqUU0zVjBQaUxYN0NQZ2VVZ1dYeE9ieCtUTlVLaW1GVGdrYVpSdXNDdC9IT1FXNE9yN3dQNwpDM2xxcTdQVm5ZRllPQ2NHZGJVN05WbUkzZHZ6U3l2S1NMaGpGUU1EenhBcGFxRnU3czR0UUNBR2xVNWM1RXNtCklWOHA2SEJwVzZRd2txaWdXdWtMTFlDQ0g3M2EyRmF4Q3I2S24vUkpweTZDS0k5TVprVU1QZU9jb2FIOVlSK3MKR2J4MnRxQmlwSEk4Tyt5dGtLRldJK1ZCRGg5WWtWRT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  ca.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb3dJQkFBS0NBUUVBMHJFbUMwOFl3K2RFak9QQm5uU3hrckVCRkdwbXd0bkdoWFp3NTVsb0Vnb0lCTFRtClk4ZmdsZzRDK0ZGNHMrQUZyNWxKUXBzVnU2TE1wMEdXVDdqQlJvc2hhdDVoMkRUN1RSWmZKSFRVdjIwcU9PWnMKb2RIbUpsWWIxd3p4b2J4M3V2ajBINTVNK2pCVVRYNVJjZXBuMytLbnAxTDRVUW1jc3I3OENXNFFMb21XUEdTZQp0YUM0VkVoU1NPbEQ3UTFuMkhWYUxqLzFhVmF5ekpWZkNGUkd5dWRlSGwwR2phcXdSY0t4UllvNUh1K1V6TWVLCkRGNnNnSzZWclYyV1duc2NMV01VbmNPTnlkZzM2enNqQzlPbEJDTUNTTXhzWjd4VE52NUtyYWs4UzlMYVEzNUwKYytuOXJITkI3c2U5SFdQNC9zZVVKM2FielZDVERKQmJDbmVyTFFJREFRQUJBb0lCQUFHUHRJTjRSa0VLdkFtbAo2bSs5TFBwZSsyNFE5OHFtaUgvQlhVYlV3OTVXV3JHR1BGV0M5cTdGL2M3NTg1WUpxVXZLMXEzUUE3emg1azJ3ClZtZlMxbGtxZTNNL29LUC9NeTdpdW81dm16Vlduc01sMmYrU1ZFMUx3cnNPUDlWK0FHUFBVbjBsZnRhS2VIckwKM29OUFJHUE1CSWdMUFFjdllMZVJEaGNYekxZN2tBQnhwbHRmTE81RmZxNGpIL2pVc3c5WERPVDZ1cEJOVjA2SQo1QlpnRDMyZUxGaXo0aWhLVWF3bXY3OWRPNHA0Y3cxV1FhOFRVRmV4d3BrYWx0Sk5sMmNMNGYrWlB2RnpnN0VjClcvQlNaeG1pMFYxZXpmTVR3WGdtd01ZTXdaWDRjVG45TDNTNDJic2o0TXdpbk5IaFBWcGEwNy9VbHlqbEUwS3kKQjE2RUxtRUNnWUVBKzVFa1Nzcmp3b1VxYzFubTlQVVF6QiswMklsTjByUTBFRlhHV1h1QllQVXFGZkpGbzZmVwpRdGYycnVVQ1grRjd4elRQRUVIZ2kyNE9wVHVQdTBDY1JWdThnWERSSVkvWklZRDNocDh0RUpXeUUyc2M3MFdFCnYvQVN3eGJyRXhNSUIzcENMQXZXT1pwT1d5WUJXQlBtL3g1UXc5a2htK0Z2cjRlckxZRzFGMFVDZ1lFQTFtZWQKQjB5QUFkOW9rZjVsMy9LSmxIODlJZDdHYzFiVkxnbkVyYnZWbXFDdHFjREtnSUFGcE9FRERzclhmZ2ZlTGYzawpRa1Qxa0J6djUrZ2hMYjBPbkNZd2VuL0FEOHBiOVpTVTc0Wk1rcWRwalpwTlJ4UlE4Si9pYnI0c0t2SisvY2dqCnBCeUo4NFFIeElQYjJxeXZkTHRMdGlHR002eUFXSHViTERGU0xza0NnWUJlbnNieHdzSk1CZDVqcUtydjg4VXYKb2JWWnhMc2F4MkRWekExZzFzMWc5Sld4ejRCVi8ramRGM0hYY3Bla0RLR0wyZGNRSEZjaTJuQnp3YVZjSHY4bwpMMHNGdkxOTVZsaXErMkVlcDN4QndxeEtGWDI2bVlGRzJEdVdXV1p0dERqTzV6TkFjZXRQbXpSaG9EZmRNdzh0ClllK3EybDZEelJVL0JsNWlMV2s1cVFLQmdRQzhEWUV6aDZ1MitNYjFWbGJ3aUFDWUdNbjd6VFB1c2ppaytyaGgKVWFEVzBSdkJDbklUSnpiTUdQZmZuNVpHMm92TGR5Y2Y0UEFwaU5mN1ppVER3MUR2TUtmUXFnQkJXVkl6SWpGSApyVm00UDlKYSt2M1EzRWJwNXJKcVE2N2x0SEFpRThyL0JIRVMvN2o0YWxjSmcvRVl4N1p1ZHhVSWVjTFEyUW1QClIyczMwUUtCZ0g0N2F6N2t3ckJkQkpJV3IzQmNjK0JoOWpVYkZRMnBxcDNZclY5QnBZVjlQeWlyRlREbFB3OFUKalRtMmlsN0ltRlFGVFZOOTY2MnZDOUtqZ2RZWUF4YTZtbkkzeXNUYk81VWdLUHZWTEg1TWJtS1ZwT2VOK3ZZZgpNNi9KUVBlUmdRdytWUU5IVDd5cDhzWDQxeS9kOTlmUVBNOExEcFlHMWozdk9VbVlXN01uCi0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
----
-# Source: cilium/templates/hubble/tls-helm/server-secret.yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: hubble-server-certs
-  namespace: kube-system
-  labels:
-    cilium.io/helm-template-non-idempotent: "true"
-
-  annotations:
-type: kubernetes.io/tls
-data:
-  ca.crt:  LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURFekNDQWZ1Z0F3SUJBZ0lRQ1QwT2NpeWFFdGxBYWFrQW8vdVNVVEFOQmdrcWhraUc5dzBCQVFzRkFEQVUKTVJJd0VBWURWUVFERXdsRGFXeHBkVzBnUTBFd0hoY05Nall3TlRJME1EYzFPVEF4V2hjTk1qa3dOVEl6TURjMQpPVEF4V2pBVU1SSXdFQVlEVlFRREV3bERhV3hwZFcwZ1EwRXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCCkR3QXdnZ0VLQW9JQkFRRFNzU1lMVHhqRDUwU000OEdlZExHU3NRRVVhbWJDMmNhRmRuRG5tV2dTQ2dnRXRPWmoKeCtDV0RnTDRVWGl6NEFXdm1VbENteFc3b3N5blFaWlB1TUZHaXlGcTNtSFlOUHRORmw4a2ROUy9iU280NW15aAowZVltVmh2WERQR2h2SGU2K1BRZm5rejZNRlJOZmxGeDZtZmY0cWVuVXZoUkNaeXl2dndKYmhBdWlaWThaSjYxCm9MaFVTRkpJNlVQdERXZllkVm91UC9WcFZyTE1sVjhJVkViSzUxNGVYUWFOcXJCRndyRkZpamtlNzVUTXg0b00KWHF5QXJwV3RYWlphZXh3dFl4U2R3NDNKMkRmck95TUwwNlVFSXdKSXpHeG52Rk0yL2txdHFUeEwwdHBEZmt0ego2ZjJzYzBIdXg3MGRZL2oreDVRbmRwdk5VSk1Na0ZzS2Q2c3RBZ01CQUFHallUQmZNQTRHQTFVZER3RUIvd1FFCkF3SUNwREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXcKQXdFQi96QWRCZ05WSFE0RUZnUVVrNlp0WG03OUhVSkl5RDN4YmQ1RGZDM09TblF3RFFZSktvWklodmNOQVFFTApCUUFEZ2dFQkFCRUVOcFJIRjl0WU5mZHgrL0psM0pCS2lKbFNCN1ZPWVo1Ky95N2Zrb3pYZTNyYUhabkE3VncwCkNFMkRFOXhUcGZwSGQrUUM1SXYrMURYNXV2eU5GSDM2UzdvWDFMYkgvc0V1TjFyQW81bklHK0pYSkxTNDFjZHMKN0xEUGk0YVFGTGtqUU0zVjBQaUxYN0NQZ2VVZ1dYeE9ieCtUTlVLaW1GVGdrYVpSdXNDdC9IT1FXNE9yN3dQNwpDM2xxcTdQVm5ZRllPQ2NHZGJVN05WbUkzZHZ6U3l2S1NMaGpGUU1EenhBcGFxRnU3czR0UUNBR2xVNWM1RXNtCklWOHA2SEJwVzZRd2txaWdXdWtMTFlDQ0g3M2EyRmF4Q3I2S24vUkpweTZDS0k5TVprVU1QZU9jb2FIOVlSK3MKR2J4MnRxQmlwSEk4Tyt5dGtLRldJK1ZCRGg5WWtWRT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURWekNDQWorZ0F3SUJBZ0lSQU1xU1BRYWNqNGdLY0kyRUU2VHpnZTB3RFFZSktvWklodmNOQVFFTEJRQXcKRkRFU01CQUdBMVVFQXhNSlEybHNhWFZ0SUVOQk1CNFhEVEkyTURVeU5EQTNOVGt3TWxvWERUSTNNRFV5TkRBMwpOVGt3TWxvd0tqRW9NQ1lHQTFVRUF3d2ZLaTVrWldaaGRXeDBMbWgxWW1Kc1pTMW5jbkJqTG1OcGJHbDFiUzVwCmJ6Q0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQU1zbFVYVGZJV2Q2VlRraUFpT0gKZkQvazJ1V3pJc3BpU0RpN2ErS2ZTbEtjZTF3RTdVZEFzcGlxUUpQTHhIMHRmSC90QTFRT2xPdjAyN0JuUnN0VQpCdWxiT2p2b3JXVEovTVhPbTlJM25oZEVObzcwTmJWRGp2UGZmUmJFTGF3OVRBdmExWWxlWmw3UmFMNE9uQlpwCmZZTml3eWhNd01tYkFVeUJSaWt6RVNYcjJuaGR5NzBoTmt4Q051OWd5MVd6d0UvYVVQNFkrYzhzMmJBWFM3ZUwKTmcwQ2xIMmw5TTZVc0J5NS9pS1ZCazl3RXZITUxsbjNNdEdrMDJHZjJleEdwWlg1SEZvUHdMVFdEQitjMit2bgppRjdYZHdoZW9MMktvU01YSWdLcStPaXRIZUxBL1FPb3BSN2NtY2pHR1FKbUhqcWg3Qm5jbFp3ZzMwTFJISWUxCllFa0NBd0VBQWFPQmpUQ0JpakFPQmdOVkhROEJBZjhFQkFNQ0JhQXdIUVlEVlIwbEJCWXdGQVlJS3dZQkJRVUgKQXdFR0NDc0dBUVVGQndNQ01Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVWs2WnRYbTc5SFVKSQp5RDN4YmQ1RGZDM09TblF3S2dZRFZSMFJCQ013SVlJZktpNWtaV1poZFd4MExtaDFZbUpzWlMxbmNuQmpMbU5wCmJHbDFiUzVwYnpBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQURDelJHTzk5elUvNlNTUWh4ejNTdFluMjNHRngKeTAwWCtCeVg3aDVjV2xGRlR5RmNsZnU4WVUyM0hjV3hvNkl2TlVtalAwTWxHNjczOFdXNE91NzVJNHJqUG5mWgpWanVxc0hGQ1B5a3JtTVd0MFN4WElTV2k3NjlzRlg0NUJ0TkRsbFNDZW1sK1hzWEhuUGgySjZQeWlWbzVveXY1Ck5tMXJhajhJSVZ0RFZ0THIxQ25oTEdmRTl1ajV1N080aThQcUpweWsxZXgzUXV6VXRtUEVyb3N4K0EzTWN6TzAKUWZaRjdwS2xTcWM2ZkxJb0VZWDdra0xWTGk0TEM2clNLbUdqS25sSGxBSEtLRWNnSDcxR2Jqa2NUR1FUTVR4ZgpMb1BnemZQWElacU5UdEpSMmZCam4reGx2eTFzY3ZGYzNCM2s5Z2FjS05iVFByM2pFYUxLckJTZHNnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
-  tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb2dJQkFBS0NBUUVBeXlWUmROOGhaM3BWT1NJQ0k0ZDhQK1RhNWJNaXltSklPTHRyNHA5S1VweDdYQVR0ClIwQ3ltS3BBazh2RWZTMThmKzBEVkE2VTYvVGJzR2RHeTFRRzZWczZPK2l0Wk1uOHhjNmIwamVlRjBRMmp2UTEKdFVPTzg5OTlGc1F0ckQxTUM5clZpVjVtWHRGb3ZnNmNGbWw5ZzJMREtFekF5WnNCVElGR0tUTVJKZXZhZUYzTAp2U0UyVEVJMjcyRExWYlBBVDlwUS9oajV6eXpac0JkTHQ0czJEUUtVZmFYMHpwU3dITG4rSXBVR1QzQVM4Y3d1CldmY3kwYVRUWVovWjdFYWxsZmtjV2cvQXROWU1INXpiNitlSVh0ZDNDRjZndllxaEl4Y2lBcXI0NkswZDRzRDkKQTZpbEh0eVp5TVlaQW1ZZU9xSHNHZHlWbkNEZlF0RWNoN1ZnU1FJREFRQUJBb0lCQUdMWVd5eTdYMlVheExvQwpmcmpyOVR5ZnJoVWpWMVBUZzZHN0xGRCtRZXMxZ2Q2eDlRUjlDZ20zbWFsd2RrQ1ViK1pOSEpmN2FtSHZhREFLCjZJc0o3VDBCcXpHNFV4cGVJQlRkcGJzaFhkYWpWY3EwTUNmdFlmTHU5VTR0RWE0anUwdHZaUVNzdnJIM1FmaHMKWW0yVFVjT3F2QnZ4VU1Nb0hYY3MxY2M1Tm1oVTNpRGJlcXQxMDA0alVFRmxoT0F4NS8zamZ1em0zZjhKaUd6Wgo4dEo3cXhBOWJ2YjJPNmtxMVJ2V3hCdnh5YWNsNDBHbUNORFRsdFprSGJGQklJanFwVWZtM1pHeTdvVkFoczVxCkVjc3ByK1FpRzZIZHVhRWwxZC9VYnhqcEE1MkJwSVhwaHpRSS9sWUJCaVdqcmtpbG9WVGV4OGRRQnljV2d0Q0MKanh1R1FJc0NnWUVBKzM4YkdFVHNvWWpNNmhONSs5VFBGaDhubVFnbnJDcjRLOUNGZEJzWkViV21oMUFUdEVtWQpQNVo3cTZGdUlpaU9DWmdTZGdFd3ZQRFdsc1QwQ3lkSSszK1kzS2ZuSnZ4ZHhEajB4ZWdZbGdzVG1UR25ZT2FpCkhqUTdQdjZtbU9pYjVPQjVLOHB3bUpkM1N5OXkwY1kvYTQ5aitoTmJhaDROKzM2ZXdkT3kwbmNDZ1lFQXpzaVEKNXJ5V2M3WnZsYzJ3bkkxZjNFNTJRTjdlSzEveW5RRGpCUXErQkpseEhYL3R2ZWkvOEVPY3ZtTC82eXhBMncySgpwUmE2Mk1BMVdmU00vMzZ6VlBKRTNKTDBNQ2E1dzdxYnJFOEcwUnZnM1kvZHVDNElONzdvemV0ZjFGZHE1aCtvCmt0QkVob09TVDRWVlFQWmxsTW51bUlJOXcyZWxkaEZvSCs0QlV6OENnWUE0SW5MRncveWRRWStiWDZXR2xFVjAKeHBkc0RPbnQvOWxNemtvN1ZDRVFWdDlJckpMNVZzUG96WW5sRVM4bjZLMXJic29RRk12d0lFR0ZmWWlMUk1XQgpmVVY5V3V5NVF2TWE3U3VWVU96TDhNVDdHSjRuZnRNSXN0ZldnN2hqd09lcStuK1JTcW8vSk8rM2xHdW9idnVRCjRueUtRTy9TaThyTEs4UDd0MmplbVFLQmdDcjVXOFBZSlp4ZXFjb0VPVlFQdllCWGZoUDFQVTdlWGRsck9jTHUKZkpjUUhJWDQ5RHVuaDF3emNQdlFMMGQ4cHUzZlhsL0UzWWYyU2lBcnhySENieHFVVHVOWVZ3ODZ2UmlFUzUzLwp2bmJ1eUVqRGdWeXBsR09oZFZoMk5qQTNDcXhRb0FRQzdIcllGU3dabGFJdWt1WGRJWXpvWkZXYjBMTTg0dHJmCjU3NlpBb0dBTFpHSWdzU1dXYThhOG85T2ZXNnFFSkprVnNMRGpQU05HcllmTmsrT0dnSEdtMk1zbWtxS0pJV3QKZGZtSVpFckV2NExjZVdML0puTllpVzRsdG1oWGE4TWVSWlQ4Uk85OW05LzY2Qk1temtobktNVmdWMWxqOVg1QwpCMkc1Rmk4SEJpMGw5TEg3VnpHdU1JRUtwWmlIek1iZGhMQVBUTlQ4RDFHRnowbnlobUU9Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
 ---
 # Source: cilium/templates/cilium-configmap.yaml
 apiVersion: v1
@@ -801,6 +780,44 @@ rules:
   - list
   - watch
 ---
+# Source: cilium/templates/hubble/tls-cronjob/role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: hubble-generate-certs
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/part-of: cilium
+
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    verbs:
+      - create
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    resourceNames:
+      - hubble-server-certs
+      - hubble-relay-client-certs
+      - hubble-relay-server-certs
+      - hubble-metrics-server-certs
+      - hubble-ui-client-certs
+    verbs:
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    resourceNames:
+      - cilium-ca
+    verbs:
+      - get
+      - update
+---
 # Source: cilium/templates/cilium-agent/rolebinding.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -867,6 +884,24 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: "cilium-operator"
+  namespace: kube-system
+---
+# Source: cilium/templates/hubble/tls-cronjob/rolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hubble-generate-certs
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/part-of: cilium
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: hubble-generate-certs
+subjects:
+- kind: ServiceAccount
+  name: "hubble-generate-certs"
   namespace: kube-system
 ---
 # Source: cilium/templates/cilium-envoy/service.yaml
@@ -1737,3 +1772,129 @@ spec:
       - name: cilium-config-path
         configMap:
           name: cilium-config
+---
+# Source: cilium/templates/hubble/tls-cronjob/job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hubble-generate-certs-e21ab0cf5d
+  namespace: kube-system
+  labels:
+    k8s-app: hubble-generate-certs
+    app.kubernetes.io/name: hubble-generate-certs
+    app.kubernetes.io/part-of: cilium
+spec:
+  template:
+    metadata:
+      labels:
+        k8s-app: hubble-generate-certs
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: certgen
+          image: "quay.io/cilium/certgen:v0.4.3@sha256:d63d1cb3ee6db2167cb1ca9e7e31f30b6197846fcf42505d8f59e2f090a42c86"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            capabilities:
+              drop:
+              - ALL
+            allowPrivilegeEscalation: false
+          command:
+            - "/usr/bin/cilium-certgen"
+          # Because this is executed as a job, we pass the values as command
+          # line args instead of via config map. This allows users to inspect
+          # the values used in past runs by inspecting the completed pod.
+          args:
+            - "--ca-generate=true"
+            - "--ca-reuse-secret"
+            - "--ca-secret-namespace=kube-system"
+            - "--ca-secret-name=cilium-ca"
+            - "--ca-common-name=Cilium CA"
+          env:
+            - name: CILIUM_CERTGEN_CONFIG
+              value: |
+                certs:
+                - name: hubble-server-certs
+                  namespace: kube-system
+                  commonName: "*.default.hubble-grpc.cilium.io"
+                  hosts:
+                  - "*.default.hubble-grpc.cilium.io"
+                  usage:
+                  - signing
+                  - key encipherment
+                  - server auth
+                  - client auth
+                  validity: 8760h
+            
+      hostNetwork: false
+      serviceAccountName: "hubble-generate-certs"
+      automountServiceAccountToken: true
+      restartPolicy: OnFailure
+---
+# Source: cilium/templates/hubble/tls-cronjob/cronjob.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hubble-generate-certs
+  namespace: kube-system
+  labels:
+    k8s-app: hubble-generate-certs
+    app.kubernetes.io/name: hubble-generate-certs
+    app.kubernetes.io/part-of: cilium
+spec:
+  schedule: "0 0 1 */4 *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            k8s-app: hubble-generate-certs
+        spec:
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: certgen
+              image: "quay.io/cilium/certgen:v0.4.3@sha256:d63d1cb3ee6db2167cb1ca9e7e31f30b6197846fcf42505d8f59e2f090a42c86"
+              imagePullPolicy: IfNotPresent
+              securityContext:
+                capabilities:
+                  drop:
+                  - ALL
+                allowPrivilegeEscalation: false
+              command:
+                - "/usr/bin/cilium-certgen"
+              # Because this is executed as a job, we pass the values as command
+              # line args instead of via config map. This allows users to inspect
+              # the values used in past runs by inspecting the completed pod.
+              args:
+                - "--ca-generate=true"
+                - "--ca-reuse-secret"
+                - "--ca-secret-namespace=kube-system"
+                - "--ca-secret-name=cilium-ca"
+                - "--ca-common-name=Cilium CA"
+              env:
+                - name: CILIUM_CERTGEN_CONFIG
+                  value: |
+                    certs:
+                    - name: hubble-server-certs
+                      namespace: kube-system
+                      commonName: "*.default.hubble-grpc.cilium.io"
+                      hosts:
+                      - "*.default.hubble-grpc.cilium.io"
+                      usage:
+                      - signing
+                      - key encipherment
+                      - server auth
+                      - client auth
+                      validity: 8760h
+                
+          hostNetwork: false
+          serviceAccountName: "hubble-generate-certs"
+          automountServiceAccountToken: true
+          restartPolicy: OnFailure
